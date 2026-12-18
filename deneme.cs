@@ -6,6 +6,32 @@ namespace MiniExcel
     {
         static void Main(string[] args)
         {
+            Console.WriteLine("MINI EXCEL  |  Komut rehberi");
+            Console.WriteLine("Komut adlarını örnekteki gibi yazın. Başlangıç aralığı A1-E8.");
+            Console.WriteLine();
+            Console.WriteLine("HÜCRE VE TABLO");
+            Console.WriteLine("  AssignValue(A1,string,Elma)    Metin yaz");
+            Console.WriteLine("  AssignValue(B1,integer,3)      Tam sayı yaz");
+            Console.WriteLine("  A1                             Hücrenin tam içeriğini göster");
+            Console.WriteLine("  ClearCell(A1)                  Bir hücreyi temizle");
+            Console.WriteLine("  ClearAll()                     Tüm tabloyu temizle");
+            Console.WriteLine("  AddRow(2,up)                   Satır ekle (up / down)");
+            Console.WriteLine("  AddColumn(B,right)             Sütun ekle (left / right)");
+            Console.WriteLine();
+            Console.WriteLine("KOPYALA VEYA TAŞI  |  Önce kaynak, sonra hedef");
+            Console.WriteLine("  Kopyala   Copy(A1,B1)    CopyRow(1,2)    CopyColumn(A,B)");
+            Console.WriteLine("  Taşı      X(A1,B1)       XRow(1,2)       XColumn(A,B)");
+            Console.WriteLine();
+            Console.WriteLine("İŞLEMLER  |  Önce giriş hücrelerini doldurun. Son adres sonuç hücresidir.");
+            Console.WriteLine("  +(A1,B1,C1)    Topla veya birleştir (up / low). Üç girdi için +(A1,B1,C1,D1)");
+            Console.WriteLine("  -(A1,B1,C1)    Çıkar, metin sil veya ASCII koduyla karakter sil (33-126)");
+            Console.WriteLine("  *(A1,B1,C1)    Çarp veya metni tekrarla");
+            Console.WriteLine("  /(A1,B1,C1)    Böl veya metnin bir kısmını al");
+            Console.WriteLine("  #(A1,B1,C1)    Karakter kodlarını kaydır (-20 ile 30 arası)");
+            Console.WriteLine();
+            Console.WriteLine("  Exit           Programdan çık");
+            Console.WriteLine();
+
             // 1) VERİ YAPISI VE BAŞLANGIÇ AYARLARI
             int maxsatır = 15;
             int maxsutun = 10;
