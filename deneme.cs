@@ -7,44 +7,44 @@ namespace MiniExcel
         static void Main(string[] args)
         {
             // 1) VERİ YAPISI VE BAŞLANGIÇ AYARLARI
-            int maxsutun = 15;
-            int maxCol = 10;
-            int rowCount = 8;
-            int colCount = 5;
+            int maxsatır = 15;
+            int maxsutun = 10;
+            int satirsayisi = 8;
+            int sutunsaisi = 5;
 
-            string[,] excelTable = new string[maxsutun, maxCol];
-            string[,] cellTypes = new string[maxsutun, maxCol];
+            string[,] exeltablosu = new string[maxsatır, maxsutun];
+            string[,] hücretipi = new string[maxsatır, maxsutun];
 
-            for (int i = 0; i < maxsutun; i++)
+            for (int i = 0; i < maxsatır; i++)
             {
-                for (int j = 0; j < maxCol; j++)
+                for (int j = 0; j < maxsutun; j++)
                 {
-                    excelTable[i, j] = "";
-                    cellTypes[i, j] = "unassigned";
+                    exeltablosu[i, j] = "";
+                    hücretipi[i, j] = "unassigned";
                 }
             }
 
             // İlk açılışta boş 8x5 tabloyu ekrana yazdır
             Console.Write("    ");
-            for (int j = 0; j < colCount; j++)
+            for (int j = 0; j < sutunsaisi; j++)
                 Console.Write("      " + (char)('A' + j) + " ");
             Console.WriteLine();
 
             Console.Write("    ");
-            for (int j = 0; j < colCount; j++)
+            for (int j = 0; j < sutunsaisi; j++)
                 Console.Write("      - ");
             Console.WriteLine();
 
-            for (int i = 0; i < rowCount; i++)
+            for (int i = 0; i < satirsayisi; i++)
             {
                 if (i + 1 < 10)
                     Console.Write(" " + (i + 1) + "| ");
                 else
                     Console.Write((i + 1) + "| ");
 
-                for (int j = 0; j < colCount; j++)
+                for (int j = 0; j < sutunsaisi; j++)
                 {
-                    string text = excelTable[i, j];
+                    string text = exeltablosu[i, j];
                     while (text.Length < 7)
                         text = " " + text;
 
@@ -57,41 +57,41 @@ namespace MiniExcel
             while (true)
             {
                 Console.Write(">> ");
-                string userInput = Console.ReadLine();
+                string kullanıcıgirdisi = Console.ReadLine();
 
-                if (userInput == "")
+                if (kullanıcıgirdisi == "")
                     continue;
 
-                if (userInput == "Exit" || userInput == "exit")
+                if (kullanıcıgirdisi == "Exit" || kullanıcıgirdisi == "exit")
                     break;
 
                 // 2) PARANTEZSİZ KOMUTLAR (Hücre içeriğini tam gösterme, ör: E8)
-                if (userInput.IndexOf('(') == -1)
+                if (kullanıcıgirdisi.IndexOf('(') == -1)
                 {
-                    if (userInput.Length >= 2)
+                    if (kullanıcıgirdisi.Length >= 2)
                     {
-                        char colLetter = userInput[0];
+                        char colLetter = kullanıcıgirdisi[0];
                         if (colLetter >= 'a' && colLetter <= 'z')
                             colLetter = (char)(colLetter - 32);
 
                         int col = colLetter - 'A';
-                        string rowText = userInput.Substring(1);
+                        string rowText = kullanıcıgirdisi.Substring(1);
 
-                        bool isDigit = true;
+                        bool rakamkontrol = true;
                         for (int i = 0; i < rowText.Length; i++)
                         {
                             if (rowText[i] < '0' || rowText[i] > '9')
                             {
-                                isDigit = false;
+                                rakamkontrol = false;
                                 break;
                             }
                         }
 
-                        if (isDigit)
+                        if (rakamkontrol)
                         {
                             int row = Convert.ToInt32(rowText) - 1;
-                            if (row >= 0 && row < rowCount && col >= 0 && col < colCount)
-                                Console.WriteLine(excelTable[row, col]);
+                            if (row >= 0 && row < satirsayisi && col >= 0 && col < sutunsaisi)
+                                Console.WriteLine(exeltablosu[row, col]);
                             else
                                 Console.WriteLine("Illegal position assignment!");
                         }
@@ -109,21 +109,21 @@ namespace MiniExcel
                 }
 
                 // 3) PARANTEZLİ KOMUTLARI AYIRMA
-                int openIndex = userInput.IndexOf('(');
-                int closeIndex = userInput.LastIndexOf(')');
+                int openIndex = kullanıcıgirdisi.IndexOf('(');
+                int closeIndex = kullanıcıgirdisi.LastIndexOf(')');
 
-                if (closeIndex != userInput.Length - 1)
+                if (closeIndex != kullanıcıgirdisi.Length - 1)
                 {
                     Console.WriteLine("Illegal operation!");
                     continue;
                 }
 
-                string commandName = userInput.Substring(0, openIndex);
-                while (commandName.Length > 0 && commandName[commandName.Length - 1] == ' ')
-                    commandName = commandName.Substring(0, commandName.Length - 1);
+                string komutadı = kullanıcıgirdisi.Substring(0, openIndex);
+                while (komutadı.Length > 0 && komutadı[komutadı.Length - 1] == ' ')
+                    komutadı = komutadı.Substring(0, komutadı.Length - 1);
 
-                string insideText = userInput.Substring(openIndex + 1, closeIndex - openIndex - 1);
-                string[] parameters = insideText.Split(',');
+                string içmetin = kullanıcıgirdisi.Substring(openIndex + 1, closeIndex - openIndex - 1);
+                string[] parameters = içmetin.Split(',');
 
                 for (int i = 0; i < parameters.Length; i++)
                 {
@@ -134,7 +134,7 @@ namespace MiniExcel
                 }
 
                 // KOMUTLAR
-                if (commandName == "AssignValue")
+                if (komutadı == "AssignValue")
                 {
                     if (parameters.Length != 3 || parameters[0].Length < 2)
                     {
@@ -149,24 +149,24 @@ namespace MiniExcel
                     int col = colLetter - 'A';
                     string rowText = parameters[0].Substring(1);
 
-                    bool isDigit = true;
+                    bool rakamkontrol = true;
                     for (int i = 0; i < rowText.Length; i++)
                     {
                         if (rowText[i] < '0' || rowText[i] > '9')
                         {
-                            isDigit = false;
+                            rakamkontrol = false;
                             break;
                         }
                     }
 
-                    if (!isDigit)
+                    if (!rakamkontrol)
                     {
                         Console.WriteLine("Illegal position assignment!");
                         continue;
                     }
 
                     int row = Convert.ToInt32(rowText) - 1;
-                    if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+                    if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
                     {
                         Console.WriteLine("Illegal position assignment!");
                         continue;
@@ -197,14 +197,14 @@ namespace MiniExcel
                             continue;
                         }
 
-                        excelTable[row, col] = cellValue;
-                        cellTypes[row, col] = "integer";
+                        exeltablosu[row, col] = cellValue;
+                        hücretipi[row, col] = "integer";
                         Console.WriteLine("Operation is done!");
                     }
                     else if (dataType == "string")
                     {
-                        excelTable[row, col] = cellValue;
-                        cellTypes[row, col] = "string";
+                        exeltablosu[row, col] = cellValue;
+                        hücretipi[row, col] = "string";
                         Console.WriteLine("Operation is done!");
                     }
                     else
@@ -213,7 +213,7 @@ namespace MiniExcel
                         continue;
                     }
                 }
-                else if (commandName == "ClearCell")
+                else if (komutadı == "ClearCell")
 {
     if (parameters.Length != 1 || parameters[0].Length < 2)
     {
@@ -228,53 +228,53 @@ namespace MiniExcel
     int col = colLetter - 'A';
     string rowText = parameters[0].Substring(1);
 
-    bool isDigit = true;
+    bool rakamkontrol = true;
     for (int i = 0; i < rowText.Length; i++)
     {
         if (rowText[i] < '0' || rowText[i] > '9')
         {
-            isDigit = false;
+            rakamkontrol = false;
             break;
         }
     }
 
-    if (!isDigit)
+    if (!rakamkontrol)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
     int row = Convert.ToInt32(rowText) - 1;
-    if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+    if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    excelTable[row, col] = "";
-    cellTypes[row, col] = "unassigned";
+    exeltablosu[row, col] = "";
+    hücretipi[row, col] = "unassigned";
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "ClearAll")
+else if (komutadı == "ClearAll")
 {
-    if (insideText != "")
+    if (içmetin != "")
     {
         Console.WriteLine("Illegal operation!");
         continue;
     }
 
-    for (int i = 0; i < maxsutun; i++)
+    for (int i = 0; i < maxsatır; i++)
     {
-        for (int j = 0; j < maxCol; j++)
+        for (int j = 0; j < maxsutun; j++)
         {
-            excelTable[i, j] = "";
-            cellTypes[i, j] = "unassigned";
+            exeltablosu[i, j] = "";
+            hücretipi[i, j] = "unassigned";
         }
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "AddRow")
+else if (komutadı == "AddRow")
 {
     if (parameters.Length != 2)
     {
@@ -285,17 +285,17 @@ else if (commandName == "AddRow")
     string rowText = parameters[0];
     string direction = parameters[1];
 
-    bool isDigit = true;
+    bool rakamkontrol = true;
     for (int i = 0; i < rowText.Length; i++)
     {
         if (rowText[i] < '0' || rowText[i] > '9')
         {
-            isDigit = false;
+            rakamkontrol = false;
             break;
         }
     }
 
-    if (!isDigit || rowText == "")
+    if (!rakamkontrol || rowText == "")
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
@@ -303,7 +303,7 @@ else if (commandName == "AddRow")
 
     int targetRow = Convert.ToInt32(rowText);
 
-    if (targetRow < 1 || targetRow > maxsutun)
+    if (targetRow < 1 || targetRow > maxsatır)
     {
         Console.WriteLine("Out of bounds exception!");
         continue;
@@ -315,13 +315,13 @@ else if (commandName == "AddRow")
         continue;
     }
 
-    if (targetRow > rowCount)
+    if (targetRow > satirsayisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    if (rowCount >= maxsutun)
+    if (satirsayisi >= maxsatır)
     {
         Console.WriteLine("Out of bounds exception!");
         continue;
@@ -330,26 +330,26 @@ else if (commandName == "AddRow")
     int insertIndex = (direction == "up") ? (targetRow - 1) : targetRow;
 
     // Alttaki satırları sondan başlayarak birer aşağı kaydır
-    for (int i = rowCount; i > insertIndex; i--)
+    for (int i = satirsayisi; i > insertIndex; i--)
     {
-        for (int j = 0; j < colCount; j++)
+        for (int j = 0; j < sutunsaisi; j++)
         {
-            excelTable[i, j] = excelTable[i - 1, j];
-            cellTypes[i, j] = cellTypes[i - 1, j];
+            exeltablosu[i, j] = exeltablosu[i - 1, j];
+            hücretipi[i, j] = hücretipi[i - 1, j];
         }
     }
 
     // Yeni açılan satırı temizle
-    for (int j = 0; j < colCount; j++)
+    for (int j = 0; j < sutunsaisi; j++)
     {
-        excelTable[insertIndex, j] = "";
-        cellTypes[insertIndex, j] = "unassigned";
+        exeltablosu[insertIndex, j] = "";
+        hücretipi[insertIndex, j] = "unassigned";
     }
 
-    rowCount++;
+    satirsayisi++;
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "AddColumn")
+else if (komutadı == "AddColumn")
 {
     if (parameters.Length != 2 || parameters[0].Length != 1)
     {
@@ -364,7 +364,7 @@ else if (commandName == "AddColumn")
     int targetCol = colLetter - 'A';
     string direction = parameters[1];
 
-    if (targetCol < 0 || targetCol >= maxCol)
+    if (targetCol < 0 || targetCol >= maxsutun)
     {
         Console.WriteLine("Out of bounds exception!");
         continue;
@@ -376,13 +376,13 @@ else if (commandName == "AddColumn")
         continue;
     }
 
-    if (targetCol >= colCount)
+    if (targetCol >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    if (colCount >= maxCol)
+    if (sutunsaisi >= maxsutun)
     {
         Console.WriteLine("Out of bounds exception!");
         continue;
@@ -391,26 +391,26 @@ else if (commandName == "AddColumn")
     int insertIndex = (direction == "left") ? targetCol : (targetCol + 1);
 
     // Sağdaki sütunları sondan başlayarak birer sağa kaydır
-    for (int j = colCount; j > insertIndex; j--)
+    for (int j = sutunsaisi; j > insertIndex; j--)
     {
-        for (int i = 0; i < rowCount; i++)
+        for (int i = 0; i < satirsayisi; i++)
         {
-            excelTable[i, j] = excelTable[i, j - 1];
-            cellTypes[i, j] = cellTypes[i, j - 1];
+            exeltablosu[i, j] = exeltablosu[i, j - 1];
+            hücretipi[i, j] = hücretipi[i, j - 1];
         }
     }
 
     // Yeni açılan sütunu temizle
-    for (int i = 0; i < rowCount; i++)
+    for (int i = 0; i < satirsayisi; i++)
     {
-        excelTable[i, insertIndex] = "";
-        cellTypes[i, insertIndex] = "unassigned";
+        exeltablosu[i, insertIndex] = "";
+        hücretipi[i, insertIndex] = "unassigned";
     }
 
-    colCount++;
+    sutunsaisi++;
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "Copy")
+else if (komutadı == "Copy")
 {
     if (parameters.Length != 2 || parameters[0].Length < 2 || parameters[1].Length < 2)
     {
@@ -447,18 +447,18 @@ else if (commandName == "Copy")
     int r1 = Convert.ToInt32(row1Text) - 1;
     int r2 = Convert.ToInt32(row2Text) - 1;
 
-    if (r1 < 0 || r1 >= rowCount || c1 < 0 || c1 >= colCount ||
-        r2 < 0 || r2 >= rowCount || c2 < 0 || c2 >= colCount)
+    if (r1 < 0 || r1 >= satirsayisi || c1 < 0 || c1 >= sutunsaisi ||
+        r2 < 0 || r2 >= satirsayisi || c2 < 0 || c2 >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    excelTable[r2, c2] = excelTable[r1, c1];
-    cellTypes[r2, c2] = cellTypes[r1, c1];
+    exeltablosu[r2, c2] = exeltablosu[r1, c1];
+    hücretipi[r2, c2] = hücretipi[r1, c1];
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "CopyColumn")
+else if (komutadı == "CopyColumn")
 {
     if (parameters.Length != 2 || parameters[0].Length != 1 || parameters[1].Length != 1)
     {
@@ -474,21 +474,21 @@ else if (commandName == "CopyColumn")
     if (col2Letter >= 'a' && col2Letter <= 'z') col2Letter = (char)(col2Letter - 32);
     int c2 = col2Letter - 'A';
 
-    if (c1 < 0 || c1 >= colCount || c2 < 0 || c2 >= colCount)
+    if (c1 < 0 || c1 >= sutunsaisi || c2 < 0 || c2 >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    for (int i = 0; i < rowCount; i++)
+    for (int i = 0; i < satirsayisi; i++)
     {
-        excelTable[i, c2] = excelTable[i, c1];
-        cellTypes[i, c2] = cellTypes[i, c1];
+        exeltablosu[i, c2] = exeltablosu[i, c1];
+        hücretipi[i, c2] = hücretipi[i, c1];
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "CopyRow")
+else if (komutadı == "CopyRow")
 {
     if (parameters.Length != 2)
     {
@@ -513,21 +513,21 @@ else if (commandName == "CopyRow")
     int r1 = Convert.ToInt32(parameters[0]) - 1;
     int r2 = Convert.ToInt32(parameters[1]) - 1;
 
-    if (r1 < 0 || r1 >= rowCount || r2 < 0 || r2 >= rowCount)
+    if (r1 < 0 || r1 >= satirsayisi || r2 < 0 || r2 >= satirsayisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
     }
 
-    for (int j = 0; j < colCount; j++)
+    for (int j = 0; j < sutunsaisi; j++)
     {
-        excelTable[r2, j] = excelTable[r1, j];
-        cellTypes[r2, j] = cellTypes[r1, j];
+        exeltablosu[r2, j] = exeltablosu[r1, j];
+        hücretipi[r2, j] = hücretipi[r1, j];
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "X")
+else if (komutadı == "X")
 {
     if (parameters.Length != 2 || parameters[0].Length < 2 || parameters[1].Length < 2)
     {
@@ -562,8 +562,8 @@ else if (commandName == "X")
     int r1 = Convert.ToInt32(row1Text) - 1;
     int r2 = Convert.ToInt32(row2Text) - 1;
 
-    if (r1 < 0 || r1 >= rowCount || c1 < 0 || c1 >= colCount ||
-        r2 < 0 || r2 >= rowCount || c2 < 0 || c2 >= colCount)
+    if (r1 < 0 || r1 >= satirsayisi || c1 < 0 || c1 >= sutunsaisi ||
+        r2 < 0 || r2 >= satirsayisi || c2 < 0 || c2 >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
@@ -571,15 +571,15 @@ else if (commandName == "X")
 
     if (r1 != r2 || c1 != c2)
     {
-        excelTable[r2, c2] = excelTable[r1, c1];
-        cellTypes[r2, c2] = cellTypes[r1, c1];
-        excelTable[r1, c1] = "";
-        cellTypes[r1, c1] = "unassigned";
+        exeltablosu[r2, c2] = exeltablosu[r1, c1];
+        hücretipi[r2, c2] = hücretipi[r1, c1];
+        exeltablosu[r1, c1] = "";
+        hücretipi[r1, c1] = "unassigned";
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "XColumn")
+else if (komutadı == "XColumn")
 {
     if (parameters.Length != 2 || parameters[0].Length != 1 || parameters[1].Length != 1)
     {
@@ -595,7 +595,7 @@ else if (commandName == "XColumn")
     if (col2Letter >= 'a' && col2Letter <= 'z') col2Letter = (char)(col2Letter - 32);
     int c2 = col2Letter - 'A';
 
-    if (c1 < 0 || c1 >= colCount || c2 < 0 || c2 >= colCount)
+    if (c1 < 0 || c1 >= sutunsaisi || c2 < 0 || c2 >= sutunsaisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
@@ -603,18 +603,18 @@ else if (commandName == "XColumn")
 
     if (c1 != c2)
     {
-        for (int i = 0; i < rowCount; i++)
+        for (int i = 0; i < satirsayisi; i++)
         {
-            excelTable[i, c2] = excelTable[i, c1];
-            cellTypes[i, c2] = cellTypes[i, c1];
-            excelTable[i, c1] = "";
-            cellTypes[i, c1] = "unassigned";
+            exeltablosu[i, c2] = exeltablosu[i, c1];
+            hücretipi[i, c2] = hücretipi[i, c1];
+            exeltablosu[i, c1] = "";
+            hücretipi[i, c1] = "unassigned";
         }
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "XRow")
+else if (komutadı == "XRow")
 {
     if (parameters.Length != 2)
     {
@@ -639,7 +639,7 @@ else if (commandName == "XRow")
     int r1 = Convert.ToInt32(parameters[0]) - 1;
     int r2 = Convert.ToInt32(parameters[1]) - 1;
 
-    if (r1 < 0 || r1 >= rowCount || r2 < 0 || r2 >= rowCount)
+    if (r1 < 0 || r1 >= satirsayisi || r2 < 0 || r2 >= satirsayisi)
     {
         Console.WriteLine("Illegal position assignment!");
         continue;
@@ -647,18 +647,18 @@ else if (commandName == "XRow")
 
     if (r1 != r2)
     {
-        for (int j = 0; j < colCount; j++)
+        for (int j = 0; j < sutunsaisi; j++)
         {
-            excelTable[r2, j] = excelTable[r1, j];
-            cellTypes[r2, j] = cellTypes[r1, j];
-            excelTable[r1, j] = "";
-            cellTypes[r1, j] = "unassigned";
+            exeltablosu[r2, j] = exeltablosu[r1, j];
+            hücretipi[r2, j] = hücretipi[r1, j];
+            exeltablosu[r1, j] = "";
+            hücretipi[r1, j] = "unassigned";
         }
     }
 
     Console.WriteLine("Operation is done!");
 }
-else if (commandName == "*")
+else if (komutadı == "*")
 {
     if (parameters.Length != 3)
     {
@@ -684,11 +684,11 @@ else if (commandName == "*")
         int col = colLetter - 'A';
         string rowText = parameters[p].Substring(1);
 
-        bool isDigit = rowText.Length > 0;
+        bool rakamkontrol = rowText.Length > 0;
         for (int i = 0; i < rowText.Length; i++)
-            if (rowText[i] < '0' || rowText[i] > '9') isDigit = false;
+            if (rowText[i] < '0' || rowText[i] > '9') rakamkontrol = false;
 
-        if (!isDigit)
+        if (!rakamkontrol)
         {
             Console.WriteLine("Illegal position assignment!");
             allValid = false;
@@ -696,7 +696,7 @@ else if (commandName == "*")
         }
 
         int row = Convert.ToInt32(rowText) - 1;
-        if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+        if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
         {
             Console.WriteLine("Illegal operation!\n" + parameters[p] + " is out of bounds!");
             allValid = false;
@@ -709,8 +709,8 @@ else if (commandName == "*")
 
     if (!allValid) continue;
 
-    string t1 = cellTypes[rows[0], cols[0]];
-    string t2 = cellTypes[rows[1], cols[1]];
+    string t1 = hücretipi[rows[0], cols[0]];
+    string t2 = hücretipi[rows[1], cols[1]];
 
     if (t1 == "unassigned" || t2 == "unassigned")
     {
@@ -729,14 +729,14 @@ else if (commandName == "*")
 
     if (t1 == "integer" && t2 == "integer")
     {
-        int prod = Convert.ToInt32(excelTable[rows[0], cols[0]]) * Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        int prod = Convert.ToInt32(exeltablosu[rows[0], cols[0]]) * Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
         resultVal = prod.ToString();
         resultType = "integer";
     }
     else
     {
-        string text = (t1 == "string") ? excelTable[rows[0], cols[0]] : excelTable[rows[1], cols[1]];
-        int k = (t1 == "integer") ? Convert.ToInt32(excelTable[rows[0], cols[0]]) : Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        string text = (t1 == "string") ? exeltablosu[rows[0], cols[0]] : exeltablosu[rows[1], cols[1]];
+        int k = (t1 == "integer") ? Convert.ToInt32(exeltablosu[rows[0], cols[0]]) : Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
 
         if (k < 0)
         {
@@ -753,15 +753,15 @@ else if (commandName == "*")
         resultType = "string";
     }
 
-    excelTable[rows[2], cols[2]] = resultVal;
-    cellTypes[rows[2], cols[2]] = resultType;
+    exeltablosu[rows[2], cols[2]] = resultVal;
+    hücretipi[rows[2], cols[2]] = resultType;
 
     Console.WriteLine("Operation is done!");
-    Console.WriteLine(parameters[0] + ":" + excelTable[rows[0], cols[0]]);
-    Console.WriteLine(parameters[1] + ":" + excelTable[rows[1], cols[1]]);
+    Console.WriteLine(parameters[0] + ":" + exeltablosu[rows[0], cols[0]]);
+    Console.WriteLine(parameters[1] + ":" + exeltablosu[rows[1], cols[1]]);
     Console.WriteLine("Output:" + resultVal);
 }
-else if (commandName == "+")
+else if (komutadı == "+")
 {
     if (parameters.Length < 3 || parameters.Length > 4)
     {
@@ -789,11 +789,11 @@ else if (commandName == "+")
         int col = colLetter - 'A';
         string rowText = parameters[p].Substring(1);
 
-        bool isDigit = rowText.Length > 0;
+        bool rakamkontrol = rowText.Length > 0;
         for (int i = 0; i < rowText.Length; i++)
-            if (rowText[i] < '0' || rowText[i] > '9') isDigit = false;
+            if (rowText[i] < '0' || rowText[i] > '9') rakamkontrol = false;
 
-        if (!isDigit)
+        if (!rakamkontrol)
         {
             Console.WriteLine("Illegal position assignment!");
             allValid = false;
@@ -801,7 +801,7 @@ else if (commandName == "+")
         }
 
         int row = Convert.ToInt32(rowText) - 1;
-        if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+        if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
         {
             Console.WriteLine("Illegal operation!\n" + parameters[p] + " is out of bounds!");
             allValid = false;
@@ -818,9 +818,9 @@ else if (commandName == "+")
     bool hasUnassigned = false;
     for (int p = 0; p < inputCount; p++)
     {
-        if (cellTypes[rows[p], cols[p]] == "unassigned")
+        if (hücretipi[rows[p], cols[p]] == "unassigned")
             hasUnassigned = true;
-        if (cellTypes[rows[p], cols[p]] == "string")
+        if (hücretipi[rows[p], cols[p]] == "string")
             hasString = true;
     }
 
@@ -837,14 +837,14 @@ else if (commandName == "+")
     {
         int sum = 0;
         for (int p = 0; p < inputCount; p++)
-            sum += Convert.ToInt32(excelTable[rows[p], cols[p]]);
+            sum += Convert.ToInt32(exeltablosu[rows[p], cols[p]]);
 
-        excelTable[outRow, outCol] = sum.ToString();
-        cellTypes[outRow, outCol] = "integer";
+        exeltablosu[outRow, outCol] = sum.ToString();
+        hücretipi[outRow, outCol] = "integer";
 
         Console.WriteLine("Operation is done!");
         for (int p = 0; p < inputCount; p++)
-            Console.WriteLine(parameters[p] + ": " + excelTable[rows[p], cols[p]]);
+            Console.WriteLine(parameters[p] + ": " + exeltablosu[rows[p], cols[p]]);
         Console.WriteLine("Output: " + sum);
     }
     else
@@ -856,9 +856,9 @@ else if (commandName == "+")
         string combined = "";
         for (int p = 0; p < inputCount; p++)
         {
-            if (p > 0 && cellTypes[rows[p], cols[p]] == "string" && cellTypes[rows[p - 1], cols[p - 1]] == "string")
+            if (p > 0 && hücretipi[rows[p], cols[p]] == "string" && hücretipi[rows[p - 1], cols[p - 1]] == "string")
                 combined += " ";
-            combined += excelTable[rows[p], cols[p]];
+            combined += exeltablosu[rows[p], cols[p]];
         }
 
         if (letterCase == "low")
@@ -866,16 +866,16 @@ else if (commandName == "+")
         else
             combined = combined.ToUpper();
 
-        excelTable[outRow, outCol] = combined;
-        cellTypes[outRow, outCol] = "string";
+        exeltablosu[outRow, outCol] = combined;
+        hücretipi[outRow, outCol] = "string";
 
         Console.WriteLine("Operation is done!");
         for (int p = 0; p < inputCount; p++)
-            Console.WriteLine(parameters[p] + ": " + excelTable[rows[p], cols[p]]);
+            Console.WriteLine(parameters[p] + ": " + exeltablosu[rows[p], cols[p]]);
         Console.WriteLine("Output: " + combined);
     }
 }
-else if (commandName == "/")
+else if (komutadı == "/")
 {
     if (parameters.Length != 3)
     {
@@ -901,11 +901,11 @@ else if (commandName == "/")
         int col = colLetter - 'A';
         string rowText = parameters[p].Substring(1);
 
-        bool isDigit = rowText.Length > 0;
+        bool rakamkontrol = rowText.Length > 0;
         for (int i = 0; i < rowText.Length; i++)
-            if (rowText[i] < '0' || rowText[i] > '9') isDigit = false;
+            if (rowText[i] < '0' || rowText[i] > '9') rakamkontrol = false;
 
-        if (!isDigit)
+        if (!rakamkontrol)
         {
             Console.WriteLine("Illegal position assignment!");
             allValid = false;
@@ -913,7 +913,7 @@ else if (commandName == "/")
         }
 
         int row = Convert.ToInt32(rowText) - 1;
-        if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+        if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
         {
             Console.WriteLine("Illegal operation!\n" + parameters[p] + " is out of bounds!");
             allValid = false;
@@ -926,8 +926,8 @@ else if (commandName == "/")
 
     if (!allValid) continue;
 
-    string t1 = cellTypes[rows[0], cols[0]];
-    string t2 = cellTypes[rows[1], cols[1]];
+    string t1 = hücretipi[rows[0], cols[0]];
+    string t2 = hücretipi[rows[1], cols[1]];
 
     if (t1 == "unassigned" || t2 == "unassigned")
     {
@@ -946,8 +946,8 @@ else if (commandName == "/")
 
     if (t1 == "integer" && t2 == "integer")
     {
-        int n1 = Convert.ToInt32(excelTable[rows[0], cols[0]]);
-        int n2 = Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        int n1 = Convert.ToInt32(exeltablosu[rows[0], cols[0]]);
+        int n2 = Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
         if (n2 == 0)
         {
             Console.WriteLine("Illegal operation! Division by zero.");
@@ -958,8 +958,8 @@ else if (commandName == "/")
     }
     else
     {
-        string text = (t1 == "string") ? excelTable[rows[0], cols[0]] : excelTable[rows[1], cols[1]];
-        int n = (t1 == "integer") ? Convert.ToInt32(excelTable[rows[0], cols[0]]) : Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        string text = (t1 == "string") ? exeltablosu[rows[0], cols[0]] : exeltablosu[rows[1], cols[1]];
+        int n = (t1 == "integer") ? Convert.ToInt32(exeltablosu[rows[0], cols[0]]) : Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
 
         if (n == 0)
         {
@@ -985,15 +985,15 @@ else if (commandName == "/")
         resultType = "string";
     }
 
-    excelTable[rows[2], cols[2]] = resultVal;
-    cellTypes[rows[2], cols[2]] = resultType;
+    exeltablosu[rows[2], cols[2]] = resultVal;
+    hücretipi[rows[2], cols[2]] = resultType;
 
     Console.WriteLine("Operation is done!");
-    Console.WriteLine(parameters[0] + ":" + excelTable[rows[0], cols[0]]);
-    Console.WriteLine(parameters[1] + ":" + excelTable[rows[1], cols[1]]);
+    Console.WriteLine(parameters[0] + ":" + exeltablosu[rows[0], cols[0]]);
+    Console.WriteLine(parameters[1] + ":" + exeltablosu[rows[1], cols[1]]);
     Console.WriteLine("Output:" + resultVal);
 }
-else if (commandName == "-")
+else if (komutadı == "-")
 {
     if (parameters.Length != 3)
     {
@@ -1019,11 +1019,11 @@ else if (commandName == "-")
         int col = colLetter - 'A';
         string rowText = parameters[p].Substring(1);
 
-        bool isDigit = rowText.Length > 0;
+        bool rakamkontrol = rowText.Length > 0;
         for (int i = 0; i < rowText.Length; i++)
-            if (rowText[i] < '0' || rowText[i] > '9') isDigit = false;
+            if (rowText[i] < '0' || rowText[i] > '9') rakamkontrol = false;
 
-        if (!isDigit)
+        if (!rakamkontrol)
         {
             Console.WriteLine("Illegal position assignment!");
             allValid = false;
@@ -1031,7 +1031,7 @@ else if (commandName == "-")
         }
 
         int row = Convert.ToInt32(rowText) - 1;
-        if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+        if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
         {
             Console.WriteLine("Illegal operation!\n" + parameters[p] + " is out of bounds!");
             allValid = false;
@@ -1044,8 +1044,8 @@ else if (commandName == "-")
 
     if (!allValid) continue;
 
-    string t1 = cellTypes[rows[0], cols[0]];
-    string t2 = cellTypes[rows[1], cols[1]];
+    string t1 = hücretipi[rows[0], cols[0]];
+    string t2 = hücretipi[rows[1], cols[1]];
 
     if (t1 == "unassigned" || t2 == "unassigned")
     {
@@ -1058,14 +1058,14 @@ else if (commandName == "-")
 
     if (t1 == "integer" && t2 == "integer")
     {
-        int diff = Convert.ToInt32(excelTable[rows[0], cols[0]]) - Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        int diff = Convert.ToInt32(exeltablosu[rows[0], cols[0]]) - Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
         resultVal = diff.ToString();
         resultType = "integer";
     }
     else if (t1 == "string" && t2 == "string")
     {
-        string s1 = excelTable[rows[0], cols[0]];
-        string s2 = excelTable[rows[1], cols[1]];
+        string s1 = exeltablosu[rows[0], cols[0]];
+        string s2 = exeltablosu[rows[1], cols[1]];
         string longer = (s1.Length >= s2.Length) ? s1 : s2;
         string shorter = (s1.Length >= s2.Length) ? s2 : s1;
 
@@ -1074,8 +1074,8 @@ else if (commandName == "-")
     }
     else
     {
-        string text = (t1 == "string") ? excelTable[rows[0], cols[0]] : excelTable[rows[1], cols[1]];
-        int asciiCode = (t1 == "integer") ? Convert.ToInt32(excelTable[rows[0], cols[0]]) : Convert.ToInt32(excelTable[rows[1], cols[1]]);
+        string text = (t1 == "string") ? exeltablosu[rows[0], cols[0]] : exeltablosu[rows[1], cols[1]];
+        int asciiCode = (t1 == "integer") ? Convert.ToInt32(exeltablosu[rows[0], cols[0]]) : Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
 
         if (asciiCode < 33 || asciiCode > 126)
         {
@@ -1088,15 +1088,15 @@ else if (commandName == "-")
         resultType = "string";
     }
 
-    excelTable[rows[2], cols[2]] = resultVal;
-    cellTypes[rows[2], cols[2]] = resultType;
+    exeltablosu[rows[2], cols[2]] = resultVal;
+    hücretipi[rows[2], cols[2]] = resultType;
 
     Console.WriteLine("Operation is done!");
-    Console.WriteLine(parameters[0] + ":" + excelTable[rows[0], cols[0]]);
-    Console.WriteLine(parameters[1] + ":" + excelTable[rows[1], cols[1]]);
+    Console.WriteLine(parameters[0] + ":" + exeltablosu[rows[0], cols[0]]);
+    Console.WriteLine(parameters[1] + ":" + exeltablosu[rows[1], cols[1]]);
     Console.WriteLine("Output:" + resultVal);
 }
-else if (commandName == "#")
+else if (komutadı == "#")
 {
     if (parameters.Length != 3)
     {
@@ -1122,11 +1122,11 @@ else if (commandName == "#")
         int col = colLetter - 'A';
         string rowText = parameters[p].Substring(1);
 
-        bool isDigit = rowText.Length > 0;
+        bool rakamkontrol = rowText.Length > 0;
         for (int i = 0; i < rowText.Length; i++)
-            if (rowText[i] < '0' || rowText[i] > '9') isDigit = false;
+            if (rowText[i] < '0' || rowText[i] > '9') rakamkontrol = false;
 
-        if (!isDigit)
+        if (!rakamkontrol)
         {
             Console.WriteLine("Illegal position assignment!");
             allValid = false;
@@ -1134,7 +1134,7 @@ else if (commandName == "#")
         }
 
         int row = Convert.ToInt32(rowText) - 1;
-        if (row < 0 || row >= rowCount || col < 0 || col >= colCount)
+        if (row < 0 || row >= satirsayisi || col < 0 || col >= sutunsaisi)
         {
             Console.WriteLine("Illegal operation!\n" + parameters[p] + " is out of bounds!");
             allValid = false;
@@ -1147,8 +1147,8 @@ else if (commandName == "#")
 
     if (!allValid) continue;
 
-    string t1 = cellTypes[rows[0], cols[0]];
-    string t2 = cellTypes[rows[1], cols[1]];
+    string t1 = hücretipi[rows[0], cols[0]];
+    string t2 = hücretipi[rows[1], cols[1]];
 
     if (t1 == "unassigned" || t2 == "unassigned")
     {
@@ -1168,8 +1168,8 @@ else if (commandName == "#")
         continue;
     }
 
-    string text = (t1 == "string") ? excelTable[rows[0], cols[0]] : excelTable[rows[1], cols[1]];
-    int shift = (t1 == "integer") ? Convert.ToInt32(excelTable[rows[0], cols[0]]) : Convert.ToInt32(excelTable[rows[1], cols[1]]);
+    string text = (t1 == "string") ? exeltablosu[rows[0], cols[0]] : exeltablosu[rows[1], cols[1]];
+    int shift = (t1 == "integer") ? Convert.ToInt32(exeltablosu[rows[0], cols[0]]) : Convert.ToInt32(exeltablosu[rows[1], cols[1]]);
 
     if (shift < -20 || shift > 30)
     {
@@ -1181,12 +1181,12 @@ else if (commandName == "#")
     for (int i = 0; i < text.Length; i++)
         encrypted += (char)(text[i] + shift);
 
-    excelTable[rows[2], cols[2]] = encrypted;
-    cellTypes[rows[2], cols[2]] = "string";
+    exeltablosu[rows[2], cols[2]] = encrypted;
+    hücretipi[rows[2], cols[2]] = "string";
 
     Console.WriteLine("Operation is done!");
-    Console.WriteLine(parameters[0] + ": " + excelTable[rows[0], cols[0]]);
-    Console.WriteLine(parameters[1] + ": " + excelTable[rows[1], cols[1]]);
+    Console.WriteLine(parameters[0] + ": " + exeltablosu[rows[0], cols[0]]);
+    Console.WriteLine(parameters[1] + ": " + exeltablosu[rows[1], cols[1]]);
     Console.WriteLine("Encrypted value: " + encrypted);
 }
 
@@ -1195,31 +1195,31 @@ else if (commandName == "#")
 
                 else
                 {
-                    Console.WriteLine("Bilinmeyen komut: " + commandName);
+                    Console.WriteLine("Bilinmeyen komut: " + komutadı);
                     continue;
                 }
 
                 // HER İŞLEMDEN SONRA GÜNCEL TABLOYU YAZDIR
                 Console.Write("    ");
-                for (int j = 0; j < colCount; j++)
+                for (int j = 0; j < sutunsaisi; j++)
                     Console.Write("      " + (char)('A' + j) + " ");
                 Console.WriteLine();
 
                 Console.Write("    ");
-                for (int j = 0; j < colCount; j++)
+                for (int j = 0; j < sutunsaisi; j++)
                     Console.Write("      - ");
                 Console.WriteLine();
 
-                for (int i = 0; i < rowCount; i++)
+                for (int i = 0; i < satirsayisi; i++)
                 {
                     if (i + 1 < 10)
                         Console.Write(" " + (i + 1) + "| ");
                     else
                         Console.Write((i + 1) + "| ");
 
-                    for (int j = 0; j < colCount; j++)
+                    for (int j = 0; j < sutunsaisi; j++)
                     {
-                        string text = excelTable[i, j];
+                        string text = exeltablosu[i, j];
                         if (text.Length > 5)
                             text = text.Substring(0, 5) + "_";
 
@@ -1234,5 +1234,3 @@ else if (commandName == "#")
         }
     }
 }
-
-
