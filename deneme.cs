@@ -32,7 +32,6 @@ namespace MiniExcel
             Console.WriteLine("  Exit           Programdan çık");
             Console.WriteLine();
 
-            // 1) VERİ YAPISI VE BAŞLANGIÇ AYARLARI
             int maxsatır = 15;
             int maxsutun = 10;
             int satirsayisi = 8;
@@ -50,7 +49,6 @@ namespace MiniExcel
                 }
             }
 
-            // İlk açılışta boş 8x5 tabloyu ekrana yazdır
             Console.Write("    ");
             for (int j = 0; j < sutunsaisi; j++)
                 Console.Write("      " + (char)('A' + j) + " ");
@@ -79,7 +77,6 @@ namespace MiniExcel
                 Console.WriteLine();
             }
 
-            // ANA KOMUT DÖNGÜSÜ
             while (true)
             {
                 Console.Write(">> ");
@@ -91,7 +88,6 @@ namespace MiniExcel
                 if (kullanıcıgirdisi == "Exit" || kullanıcıgirdisi == "exit")
                     break;
 
-                // 2) PARANTEZSİZ KOMUTLAR (Hücre içeriğini tam gösterme, ör: E8)
                 if (kullanıcıgirdisi.IndexOf('(') == -1)
                 {
                     if (kullanıcıgirdisi.Length >= 2)
@@ -134,7 +130,6 @@ namespace MiniExcel
                     continue;
                 }
 
-                // 3) PARANTEZLİ KOMUTLARI AYIRMA
                 int openIndex = kullanıcıgirdisi.IndexOf('(');
                 int closeIndex = kullanıcıgirdisi.LastIndexOf(')');
 
@@ -159,7 +154,6 @@ namespace MiniExcel
                         parameters[i] = parameters[i].Substring(0, parameters[i].Length - 1);
                 }
 
-                // KOMUTLAR
                 if (komutadı == "AssignValue")
                 {
                     if (parameters.Length != 3 || parameters[0].Length < 2)
@@ -355,7 +349,6 @@ else if (komutadı == "AddRow")
 
     int insertIndex = (direction == "up") ? (targetRow - 1) : targetRow;
 
-    // Alttaki satırları sondan başlayarak birer aşağı kaydır
     for (int i = satirsayisi; i > insertIndex; i--)
     {
         for (int j = 0; j < sutunsaisi; j++)
@@ -365,7 +358,6 @@ else if (komutadı == "AddRow")
         }
     }
 
-    // Yeni açılan satırı temizle
     for (int j = 0; j < sutunsaisi; j++)
     {
         exeltablosu[insertIndex, j] = "";
@@ -416,7 +408,6 @@ else if (komutadı == "AddColumn")
 
     int insertIndex = (direction == "left") ? targetCol : (targetCol + 1);
 
-    // Sağdaki sütunları sondan başlayarak birer sağa kaydır
     for (int j = sutunsaisi; j > insertIndex; j--)
     {
         for (int i = 0; i < satirsayisi; i++)
@@ -426,7 +417,6 @@ else if (komutadı == "AddColumn")
         }
     }
 
-    // Yeni açılan sütunu temizle
     for (int i = 0; i < satirsayisi; i++)
     {
         exeltablosu[i, insertIndex] = "";
@@ -444,13 +434,11 @@ else if (komutadı == "Copy")
         continue;
     }
 
-    // 1. hücre (kaynak)
     char col1Letter = parameters[0][0];
     if (col1Letter >= 'a' && col1Letter <= 'z') col1Letter = (char)(col1Letter - 32);
     int c1 = col1Letter - 'A';
     string row1Text = parameters[0].Substring(1);
 
-    // 2. hücre (hedef)
     char col2Letter = parameters[1][0];
     if (col2Letter >= 'a' && col2Letter <= 'z') col2Letter = (char)(col2Letter - 32);
     int c2 = col2Letter - 'A';
@@ -1216,16 +1204,12 @@ else if (komutadı == "#")
     Console.WriteLine("Encrypted value: " + encrypted);
 }
 
-
-
-
                 else
                 {
                     Console.WriteLine("Bilinmeyen komut: " + komutadı);
                     continue;
                 }
 
-                // HER İŞLEMDEN SONRA GÜNCEL TABLOYU YAZDIR
                 Console.Write("    ");
                 for (int j = 0; j < sutunsaisi; j++)
                     Console.Write("      " + (char)('A' + j) + " ");
